@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+dist/
+build/
+studies/
+artifacts/
+*.sqlite3
+
+
+# Local verification/review scratch space
+/.test-tmp/
+/.test_shims/
+/pytest-*/
+/verification-captured-copy-*/
+/tmp*/

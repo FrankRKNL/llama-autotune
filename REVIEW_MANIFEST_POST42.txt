@@ -1,0 +1,27 @@
+llama-autotune 0.2.2.post42 reviewed release
+
+Code validation:
+- 441 pytest tests passed; 5 subtests passed
+- compileall src/tests passed
+- llama-benchy 0.4.0 compatibility passed
+- schema version 9
+- 63 Python package files byte-identical source <-> wheel <-> sdist
+- wheel RECORD hashes verified
+- clean wheel install and CLI version 0.2.2.post42 verified
+
+POST42 invariants covered:
+- truthful cache evidence / fallback override
+- physical-compute admission and append-only reconciliation ledger
+- centralized promotion eligibility and semantic sentinels
+- atomic comparison reservations / no orphan high-fidelity baseline
+- compute-free database-only rescore
+- estimator-consistent descriptive uncertainty and fail-closed required evidence
+- durable raw-axis Pareto lineage
+- explicit edge/junction/memory thermal policy
+- shared immutable near-full planning/execution token contract
+- idempotent reuse audit and recovery-allowance lifecycle
+
+Real-study acceptance:
+- NOT EXECUTED because the real llama-autotune-results study tree was not supplied to this ChatGPT session.
+- DEEP was not launched.
+- See POST42_ACCEPTANCE_RUNBOOK.md.

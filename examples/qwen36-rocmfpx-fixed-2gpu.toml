@@ -1,0 +1,360 @@
+[study]
+name = "qwen36-rocmfpx-fixed2-post29"
+mode = "deep"
+seed = 42
+wall_time_budget_hours = 48.0
+normalized_cost_budget = 500.0 # F0 = 1; higher fidelities scale by token work
+max_trials = 0 # 0 means budget/convergence limited
+artifact_root = "studies"
+
+[model]
+host_path = "/home/frank/models/Qwen3.6-27B-MTP-ROCmFP4-GGUF/Qwen3.6-27B-MTP-ROCmFP4-STRIX-imatrix-embF16-headQ6.gguf"
+container_path = "/models/Qwen3.6-27B-MTP-ROCmFP4-GGUF/Qwen3.6-27B-MTP-ROCmFP4-STRIX-imatrix-embF16-headQ6.gguf"
+alias = "Qwen3.6-27B-ROCmFP4-MTP"
+
+[tokenizer]
+source = "huggingface"
+repository = "Qwen/Qwen3.6-27B"
+revision = "main" # discovery resolves this to an immutable commit
+local_snapshot = ""
+offline_after_discovery = true
+trust_remote_code = false
+allow_library_version_change_with_identical_self_test = false
+
+[model.chat_template]
+mode = "external"
+external_container_path = "/models/qwen_fix.jinja"
+
+[llama_cpp]
+image = "llama-rocmfpx:b41ce12e-rocm7.14.0-ae251b5-mtp-persist-v9-r8-candidate"
+server_binary = "/opt/llama-cpp/llama-server"
+
+[immutable]
+ctx_size = 262144
+parallel = 1
+benchmark_concurrency = 1
+cache_ram_mib = 0
+ctx_checkpoints = 0
+slot_prompt_similarity = 0.0
+sleep_idle_seconds = -1
+fit = "off"
+
+[features.mtp]
+policy = "required"
+allow_disabled_diagnostic_control = true
+
+[container]
+devices = ["/dev/kfd", "/dev/dri"]
+groups = ["video", "render"]
+memory_limit = "64g"
+memory_swap_limit = "64g"
+bind_host = "127.0.0.1"
+server_port = 8080
+port_start = 18000
+port_end = 18999
+restart_policy = "no"
+
+[[container.mounts]]
+source = "/home/frank/models"
+target = "/models"
+read_only = true
+
+[gpu_topology]
+# Hard production constraint: only this ordered HIP-visible pair may execute.
+# No OOM/occupancy/recovery path may silently shrink to one GPU or expand to 3/4.
+policy = "fixed"
+devices = [0, 1]
+# Pin the exact physical cards previously authenticated for ROCm0/ROCm1.
+expected_physical_ids = ["GPU-61f10002e3f1f328", "GPU-4d1b2b3477599bbb"]
+allow_reordering = false
+# Keep both-GPU algorithms explorable; "none" is forbidden for fixed multi-GPU.
+split_modes = ["tensor", "layer", "row"]
+tune_tensor_split = true
+# Generated tensor-split anchors stay between 25/75 and 75/25; adaptive refinement
+# can then learn within the useful 2-GPU region without starving one device.
+minimum_tensor_split_share = 0.25
+tune_main_gpu = true
+tune_mtp_draft_device = true
+
+[search]
+# Empty include = all capability-derived safe dimensions. Use exclude_parameters to
+# freeze individual runtime knobs later without changing the hard GPU membership.
+include_parameters = []
+exclude_parameters = []
+
+[baseline]
+hip_visible_devices = "0,1"
+llama_devices = ["ROCm0", "ROCm1"]
+gpu_layers = 999
+split_mode = "tensor"
+tensor_split = [1.0, 1.0]
+batch_size = 4096
+ubatch_size = 256
+threads = 12
+threads_batch = 12
+cache_type_k = "f16"
+cache_type_v = "f16"
+flash_attention = "on"
+poll = 50
+poll_batch = 1
+mtp_enabled = true
+spec_type = "draft-mtp"
+mtp_draft_tokens = 6
+mtp_p_split = 0.1
+mtp_draft_device = "ROCm0"
+mtp_draft_gpu_layers = "all"
+mtp_draft_cache_type_k = "q4_0"
+mtp_draft_cache_type_v = "q4_0"
+cpuset_cpus = "0-11"
+
+[baseline.environment]
+OMP_NUM_THREADS = "12"
+GPU_MAX_HW_QUEUES = "1"
+
+[[workloads]]
+name = "short-chat"
+prompt_tokens = 1024
+generation_tokens = 512
+weight = 0.20
+min_fidelity = 0
+content_profile = "english"
+
+[[workloads]]
+name = "small-chat"
+prompt_tokens = 4096
+generation_tokens = 512
+weight = 0.10
+min_fidelity = 0
+content_profile = "dutch"
+
+[[workloads]]
+name = "normal-chat"
+prompt_tokens = 8192
+generation_tokens = 768
+weight = 0.12
+min_fidelity = 1
+content_profile = "dutch"
+
+[[workloads]]
+name = "medium-context"
+prompt_tokens = 16384
+generation_tokens = 512
+weight = 0.12
+min_fidelity = 1
+content_profile = "retrieval"
+
+[[workloads]]
+name = "code-json"
+prompt_tokens = 16384
+generation_tokens = 1024
+weight = 0.12
+min_fidelity = 2
+content_profile = "code-json"
+
+[[workloads]]
+name = "long-context"
+prompt_tokens = 65536
+generation_tokens = 256
+weight = 0.10
+min_fidelity = 2
+content_profile = "long-document"
+
+[[workloads]]
+name = "very-long"
+prompt_tokens = 131072
+generation_tokens = 512
+weight = 0.07
+min_fidelity = 3
+content_profile = "long-document"
+
+[[workloads]]
+name = "cached-short-followup"
+prompt_tokens = 256
+generation_tokens = 512
+weight = 0.06
+min_fidelity = 2
+content_profile = "english"
+type = "cached_short_followup"
+cached_prefix_tokens = 32768
+new_prompt_tokens = 256
+cache_reuse_expected = true
+
+[[workloads]]
+name = "cached-medium-followup"
+prompt_tokens = 4096
+generation_tokens = 512
+weight = 0.04
+min_fidelity = 2
+content_profile = "english"
+type = "cached_medium_followup"
+cached_prefix_tokens = 32768
+new_prompt_tokens = 4096
+cache_reuse_expected = true
+
+[[workloads]]
+name = "deep-context"
+prompt_tokens = 196608
+generation_tokens = 512
+weight = 0.03
+min_fidelity = 3
+content_profile = "long-document"
+
+[[workloads]]
+name = "near-full"
+prompt_tokens = 0 # dynamically calculated
+generation_tokens = 512
+weight = 0.04
+min_fidelity = 4
+content_profile = "long-document"
+qualification_gate = true
+target_utilization = 0.98
+type = "near_full"
+
+[benchmark]
+executable = "llama-benchy"
+version_requirement = "==0.4.0"
+latency_mode = "generation"
+warmup_runs = 1
+runs_by_fidelity = [1, 2, 3, 3, 3, 7]
+coherence_test = true
+save_timeseries = true
+sampling_seed = 42
+finalist_sustained_generation_tokens = 2048
+book_url = "https://www.gutenberg.org/files/1661/1661-0.txt"
+maximum_dataset_bytes = 67108864
+confidence_level = 0.95
+outlier_policy = "none"
+telemetry_sample_interval_seconds = 1.0
+
+[cached_workloads]
+# llama-benchy 0.4.0 proves the paired prefill/follow-up protocol but does not
+# expose exact cache-hit-token counts in its report schema.
+evidence_policy = "protocol"
+
+[objectives.latency]
+# Explicitly optimize time-to-first-response; use "e2e_ttft_ms" if desired.
+metric = "ttfr_ms"
+
+[long_context_sentinel]
+enabled = true
+prompt_tokens = 65536
+generation_tokens = 256
+run_for_baseline = true
+run_for_first_candidate_in_branch = true
+run_for_first_candidate_min_fidelity = 2
+run_every_n_completed_trials = 10
+run_for_new_incumbent = true
+run_for_incumbent_child = false
+run_before_promotion_to_fidelity = 3
+memory_boundary_headroom_mib = 2048
+
+[near_full_context]
+target_utilization = 0.98
+safety_margin_tokens = 512
+absolute_tolerance_tokens = 256
+relative_tolerance = 0.001
+required_special_tokens = 0
+reject_context_shift = true
+
+[safety]
+max_gpu_edge_temperature_c = 85.0
+max_gpu_junction_temperature_c = 105.0
+max_gpu_memory_temperature_c = 95.0
+cooldown_gpu_edge_temperature_c = 72.0
+cooldown_gpu_junction_temperature_c = 90.0
+cooldown_gpu_memory_temperature_c = 80.0
+min_free_vram_mib = 1024
+max_host_ram_gib = 115.0
+startup_timeout_seconds = 900
+request_timeout_seconds = 1800
+cleanup_timeout_seconds = 120
+max_repeated_driver_errors = 2
+gpu_release_tolerance_mib = 256
+near_full_safety_margin_tokens = 1024
+
+[gpu_occupancy]
+policy = "wait"
+poll_interval_seconds = 30
+maximum_wait_minutes = 60
+maximum_external_vram_mib = 256
+
+[optimizer]
+method = "racing"
+anchor_every_trials = 15
+practical_improvement_percent = 1.0
+minimum_repetitions_for_prune = 2
+ordered_confirmation_runs = 2
+max_no_improvement_trials = 40
+preserve_diverse_finalists = true
+max_anchor_drift_percent = 3.0
+
+[phases.smoke]
+enabled = true
+max_trials = 1
+max_active_hours = 0.5
+# F0 baseline (1.0) + mandatory 65,536+256-token baseline sentinel (~10.7083).
+# post29 inherits the hard-cap admission semantics, so the phase must reserve the combined work.
+normalized_cost_budget = 12
+
+[phases.quick]
+enabled = true
+max_trials = 24
+max_active_hours = 2
+normalized_cost_budget = 40
+
+[phases.quick.early_stopping]
+minimum_trials = 10
+patience_trials = 8
+minimum_relative_improvement = 0.01
+
+[phases.standard]
+enabled = true
+max_trials = 60
+max_active_hours = 6
+normalized_cost_budget = 120
+
+[phases.deep]
+enabled = true
+max_trials = 80
+max_active_hours = 12
+normalized_cost_budget = 240
+
+[phases.deep.early_stopping]
+minimum_trials = 30
+patience_trials = 20
+minimum_relative_improvement = 0.003
+
+[phases.confirmation]
+enabled = true
+max_candidates = 5
+max_active_hours = 6
+
+[phases.stress]
+enabled = true
+max_candidates = 3
+max_active_hours = 8
+minimum_duration_minutes = 30
+minimum_completed_cycles = 5
+restart_cycles = 3
+short_generation_tokens_per_cycle = 4096
+near_full_cycles = 2
+near_full_generation_tokens = 1024
+cooldown_between_cycles_seconds = 10
+maximum_request_failures = 0
+maximum_server_restarts = 0
+maximum_vram_growth_mib_per_hour = 128
+maximum_ram_growth_mib_per_hour = 256
+maximum_gpu_edge_temperature_c = 85
+maximum_gpu_junction_temperature_c = 105
+maximum_gpu_memory_temperature_c = 95
+minimum_clock_stability_ratio = 0.90
+
+[warm_start]
+enabled = false
+study_dirs = []
+max_candidates = 8
+
+[production]
+bind_host = "0.0.0.0"
+host_port = 18087
+restart_policy = "unless-stopped"

@@ -1,0 +1,175 @@
+{
+  "acceptance_runtime": {
+    "copy_only_rng_version_shim": true,
+    "forensic_export_missing_immutable_tokenizer_template_bytes": true,
+    "live_planner_still_requires_immutable_tokenizer_template": true,
+    "persisted_optimizer_python": "3.12",
+    "production_requirement": "use the real study under its compatible Python 3.12 runtime; do not bypass the minor-version guard",
+    "release_contains_rng_shim": false,
+    "rng_state_changed": false,
+    "sandbox_python": "3.13"
+  },
+  "atomic_comparison_acceptance": {
+    "corrected_global_remaining_under_original_cap": 0.0,
+    "f3_atomic_pair_reserved": 685.4801432291666,
+    "f3_layer_base_incremental_forensic_reserve": 321.2864583333333,
+    "f3_tensor_base_incremental_forensic_reserve": 321.2864583333333,
+    "original_deep_budget": 240.0,
+    "original_f3_baseline_allowed": false,
+    "original_global_budget": 500.0,
+    "orphan_baseline_route_observed": false,
+    "tight_budget_unrelated_f0_allowed_after_reservation": false,
+    "winner_sentinel_reserve_per_member": 21.45361328125
+  },
+  "budget_recommendation": {
+    "basis": "conservative forensic protocol model plus live-planner verification gate",
+    "corrected_total_through_plan": 2159.056315104167,
+    "deep_budget_extension": 1360.0,
+    "deep_headroom": 101.93766276041652,
+    "f0_controls_three": 14.5537109375,
+    "f3_pair_with_winner_sentinel_reserves": 685.4801432291666,
+    "f4_pair_with_winner_sentinel_reserves": 546.0182291666667,
+    "global_budget_extension": 1800.0,
+    "global_headroom": 140.94368489583303,
+    "planned_additional_deep_ceiling_usage": 1498.0623372395835,
+    "recommended_effective_deep_budget": 1600.0,
+    "recommended_effective_global_budget": 2300.0,
+    "row_to_f2": 252.01025390625
+  },
+  "cache_followup": {
+    "blocks_balanced_deep_progression": false,
+    "historical_cache_hit_claim_valid": false,
+    "reason": "cache workloads are optional and corrected F2 coverage remains above the configured minimum",
+    "targeted_rerun_needed_if_cache_performance_matters": true
+  },
+  "deep_frontier": {
+    "entries": [
+      {
+        "fidelity": 0,
+        "reason": "conservative_baseline",
+        "split_mode": "layer"
+      },
+      {
+        "fidelity": 0,
+        "reason": "defaults_control",
+        "split_mode": null
+      },
+      {
+        "fidelity": 0,
+        "reason": "diagnostic_control",
+        "split_mode": "tensor"
+      },
+      {
+        "fidelity": 2,
+        "parent_trial_id": 15,
+        "reason": "pareto_diversification",
+        "split_mode": "row"
+      },
+      {
+        "fidelity": 3,
+        "parent_trial_id": 17,
+        "reason": "baseline",
+        "split_mode": "tensor"
+      },
+      {
+        "fidelity": 3,
+        "parent_trial_id": 16,
+        "reason": "pareto_diversification",
+        "split_mode": "layer"
+      }
+    ],
+    "queue_signature": "871fb0de89c0442ec0db4ab26a76eda2761496d15da92d637dd0b1194f7a1905",
+    "repeated_reconstruction_identical": true
+  },
+  "f2": {
+    "comparison_coverage_after_cache_exclusion": 0.8837209302325582,
+    "invalid_optional_cache_workloads": [
+      "cached-short-followup",
+      "cached-medium-followup"
+    ],
+    "layer_corrected_score": 1.6637622713151023,
+    "layer_historical_score": 1.6547506444865259,
+    "layer_promotion_eligible": true,
+    "layer_qualification_execution_id": 59,
+    "layer_trial": 16,
+    "minimum_comparison_coverage": 0.8,
+    "tensor_promotion_eligible": true,
+    "tensor_qualification_execution_id": 70,
+    "tensor_score": 1.0,
+    "tensor_trial": 17
+  },
+  "generated_at": "2026-08-14",
+  "protocol": "post42-real-post41-acceptance-v1",
+  "reconciliation": {
+    "cache_classification_counts": {
+      "fallback": 6,
+      "unconfirmed": 6
+    },
+    "corrected_physical_compute_cost": 660.9939778645834,
+    "derived_cache_classifications": 12,
+    "derived_cost_trials": 17,
+    "legacy_persisted_cost": 174.70833333333334,
+    "protocol": "post42-derived-evidence-reconciliation-v1",
+    "raw_benchmark_rows_rewritten": false,
+    "second_replay_idempotent": true,
+    "source_fingerprint": "c17bf150e9ca38f41468b41fee609baadc54a7a8477ceec6c52cd700eb0d21bd"
+  },
+  "release_validation": {
+    "budget_extension_cli": {
+      "deep_effective_budget": 1600.0,
+      "deep_extension": 1360.0,
+      "deep_key": "post42-real-deep-1600-v1",
+      "global_effective_budget": 2300.0,
+      "global_extension": 1800.0,
+      "global_key": "post42-real-global-2300-v1",
+      "idempotent_reapplication": "passed",
+      "original_config_unchanged": true,
+      "persisted_rows_after_duplicate_calls": 2
+    },
+    "compileall_src_tests": "passed",
+    "llama_benchy_compatibility": {
+      "note": "Exact bundled 0.4.0 implementation/executable was exposed only in the temporary test runtime; it is not bundled into this release.",
+      "status": "passed",
+      "version": "0.4.0"
+    },
+    "pytest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 452,
+      "time_seconds": 12.66
+    },
+    "sdist": {
+      "filename": "llama_autotune-0.2.2.post42.tar.gz",
+      "sha256": "33e21e2689c3fa3b5d2be77abc221f7a175e0de8a657ad91ecbd9c59886c45ff",
+      "source_package_files": 64,
+      "source_sdist_byte_diffs": 0
+    },
+    "wheel": {
+      "cli_version": "0.2.2.post42",
+      "filename": "llama_autotune-0.2.2.post42-py3-none-any.whl",
+      "isolated_install": "passed",
+      "module_version": "0.2.2.post42",
+      "pip_check": "passed",
+      "record_failures": 0,
+      "record_rows": 68,
+      "sha256": "f446945d186097be65b6aee70eaa81ec0c3d105ca21e4121e9f02060d3b4aa43",
+      "source_package_files": 64,
+      "source_wheel_byte_diffs": 0
+    }
+  },
+  "row_branch": {
+    "decision": "RETAIN_THROUGH_F2_THEN_REASSESS",
+    "reason": "real F1 generation-throughput Pareto specialist; F2 is needed before spending F3 compute"
+  },
+  "source": {
+    "archive": "post41-standard-forensics-v2-20260813-160730.zip",
+    "archive_sha256": "f26e2cca7b61f9592513c6289fda1beccc505e2e1eb9bce6a4c0686890b5daa2",
+    "reconciled_schema": 9,
+    "sha256_manifest_entries": 473,
+    "sha256_manifest_failures": 0,
+    "source_rows_modified": false,
+    "sqlite_source_schema": 8
+  },
+  "verdict": "READY_FOR_DEEP_AFTER_AUDITABLE_BUDGET_EXTENSIONS_AND_LIVE_DOCTOR"
+}

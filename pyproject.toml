@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-autotune"
+version = "0.2.2.post46"
+description = "Capability-aware, Docker-isolated autotuning for llama.cpp servers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "llama-autotune contributors" }]
+keywords = ["llama.cpp", "benchmark", "autotuning", "ROCm", "Docker"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Benchmark",
+]
+dependencies = ["packaging>=24.2"]
+
+[project.optional-dependencies]
+bench = [
+  "llama-benchy==0.4.0",
+  "huggingface-hub>=0.28",
+  "transformers>=4.48",
+  "jinja2>=3.1,<4",
+]
+yaml = ["PyYAML>=6.0.2"]
+optuna = ["optuna>=4.0"]
+dev = ["build>=1.2", "pytest>=8.3", "ruff>=0.9", "mypy>=1.14"]
+
+[project.scripts]
+llama-autotune = "llama_autotune.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llama_autotune"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/SHA256SUMS"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q --strict-config --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["huggingface_hub", "huggingface_hub.*", "transformers", "transformers.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = ["packaging", "packaging.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*"]
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = ["optuna", "optuna.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

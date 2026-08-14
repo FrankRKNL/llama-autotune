@@ -1,0 +1,14 @@
+llama-autotune 0.2.2.post41 reviewed release
+
+Purpose:
+- close POST40 same-row recovery liveness gap
+- recognize successfully rescored source row as satisfying durable recovery
+- ignore stale successful duplicate queue entries in the affordable-tail guard
+- finalize a hard-capped phase immediately once zero-cost recovery is drained
+
+Validation:
+- 381 tests collected
+- all 380 environment-independent tests pass in build container
+- sole local environment-dependent test requires llama-benchy executable on PATH
+- compileall src/tests passes
+- targeted POST39/POST40/POST41 scheduler/recovery regressions pass

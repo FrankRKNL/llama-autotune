@@ -1,0 +1,68 @@
+{
+  "version": "0.4.0",
+  "timestamp": "2026-07-26 00:00:00Z",
+  "latency_mode": "generation",
+  "latency_ms": 2.0,
+  "model": "fixture",
+  "prefix_caching_enabled": true,
+  "max_concurrency": 1,
+  "benchmarks": [
+    {
+      "concurrency": 1,
+      "context_size": 32768,
+      "prompt_size": 256,
+      "response_size": 64,
+      "is_context_prefill_phase": true,
+      "pp_req_throughput": {"mean": 1000.0, "std": 0.0, "values": [1000.0]},
+      "tg_req_throughput": {"mean": 40.0, "std": 0.0, "values": [40.0]},
+      "ttfr": {"mean": 30.0, "std": 0.0, "values": [30.0]},
+      "est_ppt": {"mean": 28.0, "std": 0.0, "values": [28.0]},
+      "e2e_ttft": {"mean": 35.0, "std": 0.0, "values": [35.0]}
+    },
+    {
+      "concurrency": 1,
+      "context_size": 32768,
+      "prompt_size": 4096,
+      "response_size": 128,
+      "is_context_prefill_phase": false,
+      "pp_req_throughput": {"mean": 700.0, "std": 0.0, "values": [700.0]},
+      "tg_req_throughput": {"mean": 35.0, "std": 0.0, "values": [35.0]},
+      "ttfr": {"mean": 80.0, "std": 0.0, "values": [80.0]},
+      "est_ppt": {"mean": 78.0, "std": 0.0, "values": [78.0]},
+      "e2e_ttft": {"mean": 90.0, "std": 0.0, "values": [90.0]}
+    },
+    {
+      "concurrency": 1,
+      "context_size": 32768,
+      "prompt_size": 256,
+      "response_size": 64,
+      "is_context_prefill_phase": false,
+      "pp_req_throughput": {"mean": 900.0, "std": 0.0, "values": [900.0]},
+      "tg_req_throughput": {"mean": 42.0, "std": 0.0, "values": [42.0]},
+      "ttfr": {"mean": 20.0, "std": 0.0, "values": [20.0]},
+      "est_ppt": {"mean": 18.0, "std": 0.0, "values": [18.0]},
+      "e2e_ttft": {"mean": 25.0, "std": 0.0, "values": [25.0]}
+    },
+    {
+      "concurrency": 1,
+      "context_size": 32768,
+      "prompt_size": 4096,
+      "response_size": 128,
+      "is_context_prefill_phase": true,
+      "pp_req_throughput": {"mean": 800.0, "std": 0.0, "values": [800.0]},
+      "tg_req_throughput": {"mean": 34.0, "std": 0.0, "values": [34.0]},
+      "ttfr": {"mean": 100.0, "std": 0.0, "values": [100.0]},
+      "est_ppt": {"mean": 98.0, "std": 0.0, "values": [98.0]},
+      "e2e_ttft": {"mean": 110.0, "std": 0.0, "values": [110.0]}
+    },
+    {
+      "concurrency": 1,
+      "context_size": 0,
+      "prompt_size": 1,
+      "response_size": 1,
+      "is_context_prefill_phase": false,
+      "is_summary": true,
+      "ttfr": {"mean": 999.0, "std": 0.0, "values": [999.0]}
+    }
+  ]
+}

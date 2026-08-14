@@ -1,0 +1,47 @@
+llama-autotune 0.2.2.post45 — DEEP efficiency/frontier-priority release
+
+SOURCE BASIS
+- exact POST44 source from user's 2026-08-14 read-only DEEP forensic snapshot
+
+FIX 1 — NEAR-FULL STARVATION
+- eligible F4/NEAR_FULL finalists leave finalist_pool as soon as the phase can execute them
+- they enter the existing safety/comparison-aware priority queue
+- protected safety/strategic/comparison work remains ahead where existing scheduler policy requires it
+- ordinary adaptive/breadth tail can no longer starve an already-earned F4 qualification
+
+FIX 2 — CACHE FALLBACK COMPUTE WASTE
+- optional cache-specific repeats are suppressible only after 2 explicit full-reprocessing fallbacks
+- evidence is classified from a workload-scoped append-only Docker log delta
+- one fallback is insufficient
+- required cache workloads are never suppressed
+- live log loss fails open: the normal benchmark protocol continues
+- suppression is durable through evidence overlays + resume planning
+- suppressed repetitions have their own cost ledger, distinct from reuse and occupied-unusable rows
+
+OBSERVABILITY
+- watch displays cached prefix + new prompt, clarifying that pp= is follow-up prompt size
+
+VALIDATION
+- 457 tests collected
+- 456 sandbox code tests PASS
+- 1 external executable capability test intentionally deferred because sandbox lacks llama-benchy
+- POST45 focused tests: 6 PASS, including actual randomized-schedule cache suppression path
+- compileall PASS
+- POST45_SELFTEST.py PASS
+- POST45_LIVE_RECHECK.sh bash -n PASS
+- historical real study.toml parses with new defaults and validates
+- 64 Python package files byte-identical source <-> wheel <-> sdist
+- wheel RECORD: 69 rows, 0 bad hashes
+- clean wheel import/version: 0.2.2.post45
+
+WHEEL
+c670881698b9962a6ab9c27ed3821a11a293b9798f255bcb2e35a7a47a11f13f  dist/llama_autotune-0.2.2.post45-py3-none-any.whl
+
+SDIST
+3ad727e343d710090774ccce3ed0273c86e3a29d8a16c585dbfd1a3e7bf51267  dist/llama_autotune-0.2.2.post45.tar.gz
+
+SAFETY
+- no real study was mutated during release construction
+- do NOT hot-swap a running POST44 optimizer
+- finish or graceful-pause the protected F3 comparison first
+- run POST45_LIVE_RECHECK.sh at a quiescent boundary before resuming the real study

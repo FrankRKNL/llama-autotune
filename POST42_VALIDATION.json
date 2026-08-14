@@ -1,0 +1,92 @@
+{
+  "budget_extension_cli": {
+    "deep_effective_budget": 1600.0,
+    "deep_extension": 1360.0,
+    "deep_key": "post42-real-deep-1600-v1",
+    "global_effective_budget": 2300.0,
+    "global_extension": 1800.0,
+    "global_key": "post42-real-global-2300-v1",
+    "idempotent_reapplication": "passed",
+    "original_config_unchanged": true,
+    "persisted_rows_after_duplicate_calls": 2
+  },
+  "build_note": "PEP 517 hatchling isolation could not fetch the absent build backend because this sandbox has no DNS/network package access. The wheel/sdist were produced with the same reviewed-builder style used by the supplied/provisional POST42 release, then independently validated for RECORD integrity, source\u2194wheel\u2194sdist byte identity, isolated installation, CLI/module/distribution version, and pip check.",
+  "compileall_src_tests": "passed",
+  "generated_at": "2026-08-14",
+  "key_release_checks": {
+    "atomic_comparison_reservation": "passed",
+    "central_promotion_eligibility": "passed",
+    "estimator_uncertainty_semantics": "passed",
+    "historical_forensic_cost_reconciliation": "passed",
+    "legacy_cache_aggregate_bypass_regression": "passed",
+    "missing_evidence_fail_closed": "passed",
+    "near_full_planner_execution_identity": "passed",
+    "pareto_lineage": "passed",
+    "phase_feasibility_and_budget_extension": "passed",
+    "physical_compute_budget_admission": "passed",
+    "real_reconciliation_idempotence": "passed",
+    "recovery_allowance_lifecycle": "passed",
+    "reuse_audit_idempotence": "passed",
+    "semantic_sentinel_model": "passed",
+    "thermal_sensor_policy": "passed",
+    "truthful_cache_classification": "passed",
+    "zero_inference_rescore": "passed"
+  },
+  "live_pre_deep_gate": {
+    "reason": "The forensic export contains tokenizer/template fingerprints but not the immutable tokenizer directory/template bytes. Production planning intentionally fails closed without those live files. Run the documented Python 3.12 live doctor/reconcile/budget-extension checks before resume.",
+    "required": true
+  },
+  "llama_benchy_compatibility": {
+    "status": "passed",
+    "version": "0.4.0"
+  },
+  "pytest_result": "452 passed, 0 failed, 0 errors, 0 skipped",
+  "python_test_collection": 452,
+  "real_post41_acceptance_replay": {
+    "atomic_f3_pair_reserve": 685.4801432291666,
+    "cache_classifications": {
+      "fallback": 6,
+      "unconfirmed": 6
+    },
+    "corrected_physical_cost": 660.9939778645834,
+    "deep_frontier_signature": "871fb0de89c0442ec0db4ab26a76eda2761496d15da92d637dd0b1194f7a1905",
+    "deep_launched": false,
+    "f0_cannot_consume_comparison_reserve": true,
+    "layer_corrected_score": 1.6637622713151023,
+    "layer_historical_score": 1.6547506444865259,
+    "legacy_persisted_cost": 174.70833333333334,
+    "original_caps_reject_orphan_f3_baseline": true,
+    "original_real_study_modified": false,
+    "recommended_effective_deep_budget": 1600.0,
+    "recommended_effective_global_budget": 2300.0,
+    "reconciled_schema": 9,
+    "reconciliation_idempotent": true,
+    "source_archive_sha256": "f26e2cca7b61f9592513c6289fda1beccc505e2e1eb9bce6a4c0686890b5daa2",
+    "source_manifest_entries": 473,
+    "source_manifest_failures": 0,
+    "source_schema": 8,
+    "status": "passed_on_copy"
+  },
+  "release": "0.2.2.post42",
+  "schema_version": 9,
+  "sdist": {
+    "filename": "llama_autotune-0.2.2.post42.tar.gz",
+    "sha256": "33e21e2689c3fa3b5d2be77abc221f7a175e0de8a657ad91ecbd9c59886c45ff",
+    "source_package_files": 64,
+    "source_sdist_byte_diffs": 0
+  },
+  "source_wheel_sdist_python_files": 64,
+  "verdict": "READY_FOR_DEEP_AFTER_AUDITABLE_BUDGET_EXTENSIONS_AND_LIVE_DOCTOR",
+  "wheel": {
+    "cli_version": "0.2.2.post42",
+    "filename": "llama_autotune-0.2.2.post42-py3-none-any.whl",
+    "isolated_install": "passed",
+    "module_version": "0.2.2.post42",
+    "pip_check": "passed",
+    "record_failures": 0,
+    "record_rows": 68,
+    "sha256": "f446945d186097be65b6aee70eaa81ec0c3d105ca21e4121e9f02060d3b4aa43",
+    "source_package_files": 64,
+    "source_wheel_byte_diffs": 0
+  }
+}

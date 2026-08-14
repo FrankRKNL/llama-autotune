@@ -1,0 +1,58 @@
+{
+  "release": "0.2.2.post45",
+  "status": "LOCAL_RELEASE_VALIDATION_PASSED__LIVE_LLAMA_BENCHY_GATE_REQUIRED",
+  "basis": "Exact POST44 source captured in the 2026-08-14 live DEEP read-only forensic snapshot",
+  "fixes": {
+    "near_full_finalist_priority": true,
+    "optional_cache_repeat_suppression": {
+      "enabled_by_default": true,
+      "explicit_fallback_threshold": 2,
+      "required_cache_workloads_exempt": true,
+      "workload_scoped_log_evidence": true,
+      "fail_open_on_log_observability_loss": true
+    },
+    "separate_suppressed_repetition_cost_ledger": true,
+    "cache_watch_observability": true
+  },
+  "compatibility": {
+    "historical_real_study_toml_parsed": true,
+    "optimizer.prioritize_near_full_finalists": true,
+    "cached_workloads.stop_after_explicit_fallback_repetitions": 2,
+    "historical_config_validation": "PASS"
+  },
+  "tests": {
+    "total_collected": 457,
+    "sandbox_code_tests_passed": 456,
+    "sandbox_code_test_failures": 0,
+    "external_live_test_deferred": 1,
+    "external_live_test_reason": "llama-benchy executable is not installed in the sandbox; POST45_LIVE_RECHECK.sh verifies llama-benchy==0.4.0 on the real llm-lab",
+    "post45_focused_tests": 6,
+    "runtime_cache_suppression_regression": "PASS"
+  },
+  "compileall": "PASS",
+  "selftest": "PASS",
+  "shell_syntax": {
+    "POST45_LIVE_RECHECK.sh": "PASS"
+  },
+  "source_integrity": {
+    "python_package_files": 64,
+    "source_wheel_byte_identical": true,
+    "source_sdist_byte_identical": true
+  },
+  "wheel": {
+    "filename": "llama_autotune-0.2.2.post45-py3-none-any.whl",
+    "sha256": "c670881698b9962a6ab9c27ed3821a11a293b9798f255bcb2e35a7a47a11f13f",
+    "record_rows": 69,
+    "record_bad": [],
+    "clean_install_version": "0.2.2.post45"
+  },
+  "sdist": {
+    "filename": "llama_autotune-0.2.2.post45.tar.gz",
+    "sha256": "3ad727e343d710090774ccce3ed0273c86e3a29d8a16c585dbfd1a3e7bf51267"
+  },
+  "safety": {
+    "no_real_study_mutation_during_release_build": true,
+    "do_not_hot_swap_running_post44_optimizer": true,
+    "post45_live_copy_recheck_required_before_real_resume": true
+  }
+}
